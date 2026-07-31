@@ -74,4 +74,108 @@
 // YOUR CODE BELOW — remove the // symbols from the scaffold and fill it in
 // =============================================================================
 
+const readlineSync = require("readline-sync");
+
+function addNumbers(a, b) {
+  return a + b;
+}
+
+function subtractNumbers(a, b) {
+  return a - b;
+}
+
+function multiplyNumbers(a, b) {
+  return a * b;
+}
+
+function divideNumbers(a, b) {
+  if (b === 0) {
+    return null;
+  }
+  return a / b;
+}
+
+function modulusNumbers(a, b) {
+  if (b === 0) {
+    return null;
+  }
+  return a % b;
+}
+
+function exponentiateNumbers(a, b) {
+  return a ** b;
+}
+
+function getNumbers() {
+  const first = readlineSync.questionFloat("Enter first number: ");
+  const second = readlineSync.questionFloat("Enter second number: ");
+  return [first, second];
+}
+
+function showMenu() {
+  console.log("\n============================");
+  console.log("     SIMPLE CALCULATOR");
+  console.log("============================");
+  console.log("1. Addition");
+  console.log("2. Subtraction");
+  console.log("3. Multiplication");
+  console.log("4. Division");
+  console.log("5. Modulus");
+  console.log("6. Exponentiation");
+  console.log("7. Quit");
+}
+
+function main() {
+  let running = true;
+
+  while (running) {
+    showMenu();
+    const choice = readlineSync.questionInt("Select an operation (1-7): ");
+
+    if (choice < 1 || choice > 7) {
+      console.log("Invalid choice. Please try again.");
+      continue;
+    }
+
+    if (choice === 7) {
+      console.log("Goodbye!");
+      running = false;
+      continue;
+    }
+
+    const [first, second] = getNumbers();
+
+    let result;
+    let symbol;
+
+    if (choice === 1) {
+      result = addNumbers(first, second);
+      symbol = "+";
+    } else if (choice === 2) {
+      result = subtractNumbers(first, second);
+      symbol = "-";
+    } else if (choice === 3) {
+      result = multiplyNumbers(first, second);
+      symbol = "*";
+    } else if (choice === 4) {
+      result = divideNumbers(first, second);
+      symbol = "/";
+    } else if (choice === 5) {
+      result = modulusNumbers(first, second);
+      symbol = "%";
+    } else if (choice === 6) {
+      result = exponentiateNumbers(first, second);
+      symbol = "**";
+    }
+
+    if (result === null) {
+      console.log("Error: Cannot divide by zero.");
+    } else {
+      console.log(`Result: ${first} ${symbol} ${second} = ${result.toFixed(2)}`);
+    }
+  }
+}
+
+main();
+
 

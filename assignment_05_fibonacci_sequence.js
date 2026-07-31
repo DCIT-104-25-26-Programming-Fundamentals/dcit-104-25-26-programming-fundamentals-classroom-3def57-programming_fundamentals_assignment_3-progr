@@ -54,4 +54,72 @@
 // YOUR CODE BELOW — remove the // symbols from the scaffold and fill it in
 // =============================================================================
 
+const readlineSync = require("readline-sync");
+
+function generateFibonacciTerms(n) {
+  const sequence = [];
+
+  if (n <= 0) {
+    return sequence;
+  }
+
+  let a = 0;
+  let b = 1;
+
+  for (let i = 0; i < n; i++) {
+    sequence.push(a);
+    const next = a + b;
+    a = b;
+    b = next;
+  }
+
+  return sequence;
+}
+
+function printFibonacciTerms() {
+  const n = readlineSync.questionInt("How many terms? ");
+
+  if (n <= 0) {
+    console.log("Error: N must be a positive integer.");
+    return;
+  }
+
+  const sequence = generateFibonacciTerms(n);
+  console.log(`Fibonacci sequence: ${sequence.join(" ")}`);
+}
+
+function isFibonacciNumber(number) {
+  if (number < 0) {
+    return false;
+  }
+
+  let a = 0;
+  let b = 1;
+
+  while (a < number) {
+    const next = a + b;
+    a = b;
+    b = next;
+  }
+
+  return a === number;
+}
+
+function checkFibonacciNumber() {
+  const number = readlineSync.questionInt("Enter a number to check: ");
+
+  if (isFibonacciNumber(number)) {
+    console.log(`${number} is a Fibonacci number.`);
+  } else {
+    console.log(`${number} is NOT a Fibonacci number.`);
+  }
+}
+
+function main() {
+  printFibonacciTerms();
+  checkFibonacciNumber();
+}
+
+main();
+
 
