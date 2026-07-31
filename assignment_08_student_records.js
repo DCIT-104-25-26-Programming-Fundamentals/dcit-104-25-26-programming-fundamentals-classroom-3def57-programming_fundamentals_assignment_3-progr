@@ -84,4 +84,101 @@
 // YOUR CODE BELOW — remove the // symbols from the scaffold and fill it in
 // =============================================================================
 
+const readlineSync = require("readline-sync");
+
+let students = [];
+
+function calculateAverage(scores) {
+  let sum = 0;
+  for (let i = 0; i < scores.length; i++) {
+    sum += scores[i];
+  }
+  return sum / scores.length;
+}
+
+function addStudent() {
+  const name = readlineSync.question("Student name: ");
+  const id = readlineSync.questionInt("Student ID: ");
+  const count = readlineSync.questionInt("How many scores? ");
+
+  const scores = [];
+  for (let i = 0; i < count; i++) {
+    const score = readlineSync.questionInt(`Enter score ${i + 1}: `);
+    scores.push(score);
+  }
+
+  const student = { name, id, scores };
+  students.push(student);
+  console.log(`Student "${name}" added successfully.`);
+}
+
+function displayAllStudents() {
+  if (students.length === 0) {
+    console.log("No students have been added yet.");
+    return;
+  }
+
+  console.log("\nStudent Records:");
+  console.log("Name\t\tID\t\tScores\t\tAverage");
+  console.log("--------------------------------------------------------------");
+
+  for (let i = 0; i < students.length; i++) {
+    const student = students[i];
+    const average = calculateAverage(student.scores).toFixed(2);
+    console.log(`${student.name}\t${student.id}\t${student.scores.join(", ")}\t${average}`);
+  }
+}
+
+function calculateAverageForStudent() {
+  const id = readlineSync.questionInt("Enter student ID: ");
+  let found = false;
+
+  for (let i = 0; i < students.length; i++) {
+    if (students[i].id === id) {
+      const average = calculateAverage(students[i].scores).toFixed(2);
+      console.log(`${students[i].name}'s average score: ${average}`);
+      found = true;
+      break;
+    }
+  }
+
+  if (!found) {
+    console.log("Student ID not found.");
+  }
+}
+
+function showMenu() {
+  console.log("\n===============================");
+  console.log("   STUDENT RECORD SYSTEM MENU");
+  console.log("===============================");
+  console.log("1. Add student");
+  console.log("2. Display all students");
+  console.log("3. Calculate average score");
+  console.log("4. Quit");
+}
+
+function main() {
+  let running = true;
+
+  while (running) {
+    showMenu();
+    const choice = readlineSync.questionInt("Enter your choice (1-4): ");
+
+    if (choice === 1) {
+      addStudent();
+    } else if (choice === 2) {
+      displayAllStudents();
+    } else if (choice === 3) {
+      calculateAverageForStudent();
+    } else if (choice === 4) {
+      console.log("Goodbye!");
+      running = false;
+    } else {
+      console.log("Invalid choice. Please try again.");
+    }
+  }
+}
+
+main();
+
 
