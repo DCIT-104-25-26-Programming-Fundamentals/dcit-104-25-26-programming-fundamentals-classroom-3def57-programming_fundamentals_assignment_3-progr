@@ -59,4 +59,43 @@
 // YOUR CODE BELOW — remove the // symbols from the scaffold and fill it in
 // =============================================================================
 
+const readlineSync = require('readline-sync');
+
+function printTableForNumber(number) {
+  console.log(`Multiplication Table for ${number}:`);
+  for (let i = 1; i <= 12; i++) {
+    const result = number * i;
+    console.log(`${number}  x  ${i}  =  ${result}`);
+  }
+}
+
+function printTablesUpToN(n) {
+  for (let number = 1; number <= n; number++) {
+    printTableForNumber(number);
+    if (number < n) {
+      console.log('---------------------------');
+    }
+  }
+}
+
+function main() {
+  const number = readlineSync.questionInt('Enter a number: ');
+  if (number <= 0) {
+    console.log('Error: N must be a positive integer.');
+    return;
+  }
+
+  printTableForNumber(number);
+
+  const maxNumber = readlineSync.questionInt('Enter a number N: ');
+  if (maxNumber <= 0) {
+    console.log('Error: N must be a positive integer.');
+    return;
+  }
+
+  printTablesUpToN(maxNumber);
+}
+
+main();
+
 
