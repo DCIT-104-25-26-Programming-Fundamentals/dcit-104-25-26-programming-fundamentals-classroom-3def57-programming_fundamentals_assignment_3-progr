@@ -74,4 +74,131 @@
 // YOUR CODE BELOW — remove the // symbols from the scaffold and fill it in
 // =============================================================================
 
+const readlineSync = require('readline-sync');
+
+function add(a, b) {
+  return a + b;
+}
+
+function subtract(a, b) {
+  return a - b;
+}
+
+function multiply(a, b) {
+  return a * b;
+}
+
+function divide(a, b) {
+  if (b === 0) {
+    return null;
+  }
+  return a / b;
+}
+
+function modulus(a, b) {
+  if (b === 0) {
+    return null;
+  }
+  return a % b;
+}
+
+function exponentiate(a, b) {
+  return a ** b;
+}
+
+function displayMenu() {
+  console.log('============================');
+  console.log('     SIMPLE CALCULATOR');
+  console.log('============================');
+  console.log('1. Addition');
+  console.log('2. Subtraction');
+  console.log('3. Multiplication');
+  console.log('4. Division');
+  console.log('5. Modulus');
+  console.log('6. Exponentiation');
+  console.log('7. Quit');
+}
+
+function getNumbers() {
+  const first = readlineSync.questionFloat('Enter first number : ');
+  const second = readlineSync.questionFloat('Enter second number: ');
+  return { first, second };
+}
+
+function main() {
+  let running = true;
+
+  while (running) {
+    displayMenu();
+    const choice = readlineSync.questionInt('Select an operation (1-7): ');
+
+    let result;
+    let first;
+    let second;
+    let operator;
+    let errorMessage = null;
+
+    switch (choice) {
+      case 1:
+        ({ first, second } = getNumbers());
+        result = add(first, second);
+        operator = '+';
+        break;
+      case 2:
+        ({ first, second } = getNumbers());
+        result = subtract(first, second);
+        operator = '-';
+        break;
+      case 3:
+        ({ first, second } = getNumbers());
+        result = multiply(first, second);
+        operator = '*';
+        break;
+      case 4:
+        ({ first, second } = getNumbers());
+        result = divide(first, second);
+        operator = '/';
+        if (result === null) {
+          errorMessage = 'Error: Cannot divide by zero.';
+        }
+        break;
+      case 5:
+        ({ first, second } = getNumbers());
+        result = modulus(first, second);
+        operator = '%';
+        if (result === null) {
+          errorMessage = 'Error: Cannot divide by zero.';
+        }
+        break;
+      case 6:
+        ({ first, second } = getNumbers());
+        result = exponentiate(first, second);
+        operator = '**';
+        break;
+      case 7:
+        console.log('Goodbye!');
+        running = false;
+        break;
+      default:
+        console.log('Error: Invalid choice. Please enter a number between 1 and 7.');
+    }
+
+    if (!running) {
+      break;
+    }
+
+    if (choice >= 1 && choice <= 6) {
+      if (errorMessage) {
+        console.log(errorMessage);
+      } else {
+        console.log(`Result: ${first} ${operator} ${second} = ${result.toFixed(2)}`);
+      }
+    }
+
+    console.log();
+  }
+}
+
+main();
+
 
