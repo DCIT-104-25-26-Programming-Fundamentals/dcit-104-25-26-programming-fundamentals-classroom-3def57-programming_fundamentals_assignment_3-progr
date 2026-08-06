@@ -60,3 +60,57 @@
 // =============================================================================
 
 
+const readlineSync = require("readline-sync");
+
+// Part A: Print the multiplication table for one number
+function printSingleTable(number) {
+    console.log(`\nMultiplication Table for ${number}:`);
+
+    for (let i = 1; i <= 12; i++) {
+        console.log(`${number} x ${i} = ${number * i}`);
+    }
+}
+
+// Part B: Print multiplication tables from 1 to N
+function printTablesUpToN(n) {
+    if (n <= 0) {
+        console.log("Error: Please enter a positive integer.");
+        return;
+    }
+
+    for (let i = 1; i <= n; i++) {
+        printSingleTable(i);
+
+        if (i < n) {
+            console.log("---------------------------");
+        }
+    }
+}
+
+// Main function
+function main() {
+    // Part A
+    const number = readlineSync.questionInt("Enter a number: ");
+
+    if (number <= 0) {
+        console.log("Error: Please enter a positive integer.");
+        return;
+    }
+
+    printSingleTable(number);
+
+    console.log();
+
+    // Part B
+    const n = readlineSync.questionInt("Enter a number N: ");
+
+    if (n <= 0) {
+        console.log("Error: Please enter a positive integer.");
+        return;
+    }
+
+    printTablesUpToN(n);
+}
+
+// Run the program
+main();
