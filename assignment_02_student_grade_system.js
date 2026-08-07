@@ -50,3 +50,40 @@
 // =============================================================================
 
 
+const readlineSync = require('readline-sync');
+
+function main(){
+    function get_grade(score){
+    if (score <0 || score > 100){
+        return null;
+    }
+        
+    
+    if (score >= 80){
+        return "Grade: A"
+    }
+        
+    else if (score >= 70){
+        return "Grade: B"
+    }
+    else if (score >= 60){
+        return "Grade: C"
+    }
+    else if (score >= 50){
+        return "Grade: D"
+    }
+    else{
+        return "Grade: F"
+    }
+}
+
+let score = readlineSync.questionInt("Enter student score(0-100): ");
+let grade_result = get_grade(score)
+
+if (grade_result === null) {
+    console.log("Error: Score must be between 0 and 100");
+} else {
+    console.log(grade_result);
+}
+}
+main(); 

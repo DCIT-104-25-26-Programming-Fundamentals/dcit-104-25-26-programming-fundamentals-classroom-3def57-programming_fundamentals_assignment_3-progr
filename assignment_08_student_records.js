@@ -84,4 +84,173 @@
 // YOUR CODE BELOW — remove the // symbols from the scaffold and fill it in
 // =============================================================================
 
+const readlineSync = require('readline-sync');
 
+function add_student(students){
+    console.log("\n--- Add Student ---")
+    let name = readlineSync.question("Student name: ").trim()
+    if  (!name){
+        console.log("Error: Student name cannot be empty.")
+        return
+    }
+        
+    let student_id
+    try{
+        student_id = parseInt(readlineSync.question("Student ID: "))
+        if (isNaN(student_id)) throw new Error()
+    }
+       
+    catch (error){
+        console.log("Error: Student ID must be an integer.")
+        return
+
+    }
+       
+    for (let s of students){
+        
+        if (s["id"] === student_id){
+            console.log(`Error: A student with ID ${student_id} already exists.`)
+            return
+        }
+            
+    }
+
+    let num_scores
+    try{
+        num_scores = parseInt(readlineSync.question("How many scores? "))
+        if (isNaN(num_scores) || num_scores <= 0){
+            console.log("Error: Number of scores must be greater than 0.")
+            return
+        }
+            
+    }
+        
+    catch (error){
+        console.log("Error: Please enter a valid number.")
+        return
+    }
+       
+
+    let scores = []
+    for (let i = 1; i <= num_scores; i++){
+        while (true){
+            let scoreInput = readlineSync.question(`Enter score ${i}: `);
+            let score = parseFloat(scoreInput);
+            
+            if (!isNaN(score) && score >= 0 && score <= 100) {
+                scores.push(score);
+                break;
+            } 
+            else{
+                console.log("Please enter a valid score between 0 and 100.")
+            }
+                    
+            }       
+        }   
+    
+
+    let student_record = {
+        "name": name,
+        "id": student_id,
+        "scores": scores
+    }
+
+    students.push(student_record)
+    console.log(`Student ${name} added successfully.`)
+}
+
+function display_all_students(students){
+    if (students.length === 0){
+        console.log("\nNo student records found.")
+        return
+    }
+        
+
+    console.log("\n" + "-".repeat(60))
+    console.log(`${'Name'.padEnd(20)} ${'ID'.padEnd(12)} ${'Scores'.padEnd(15)} ${'Average'.padEnd(8)}`)
+    console.log("-".repeat(60))
+
+    for (let s of students){
+        let scores_str = s.scores.map(sc => (Number.isInteger(sc) ? sc : sc.toFixed(1))).join(", ")
+        let total = s.scores.reduce((sum, current) => sum + current, 0)
+        let avg = s.scores.length > 0 ? (total / s.scores.length).toFixed(2) : "0.00"
+
+        console.log(`${s.name.padEnd(20)} ${s.id.toString().padEnd(12)} ${scores_str.padEnd(15)} ${avg.padEnd(8)}`)
+    
+    }
+    console.log("-".repeat(60))   
+}
+    
+
+    
+function calculate_student_average(students){
+    if (students.length === 0){
+        console.log("\nNo student records found.")
+        return
+    }
+
+    let search_id
+    try{
+        search_id = parseInt(readlineSync.question("\nEnter student ID: "))
+        if (isNaN(search_id)) throw new Error()
+    }
+        
+    catch (error){
+        console.log("Error: Invalid ID format. Must be an integer.")
+        return
+    }
+        
+
+    for (let s of students){
+        if (s["id"] === search_id){
+            let total = s.scores.reduce((sum, current) => sum + current, 0)
+            let avg = s.scores.length > 0 ? (total / s.scores.length).toFixed(2) : "0.00"
+            console.log(`${s.name}'s average score: ${avg}`)
+            return
+        }
+            
+    }
+    console.log(`Error: Student with ID ${search_id} was not found.`)
+}
+
+
+function display_menu(){
+    console.log("   STUDENT RECORD SYSTEM MENU   ")
+    console.log("1. Add student")
+    console.log("2. Display all students")
+    console.log("3. Calculate average score")
+    console.log("4. Quit")
+}
+   
+function main(){
+    let students = []
+
+    while (true){
+        display_menu()
+        let choice = readlineSync.question("Enter your choice (1-4): ").trim()
+
+        if (choice == '1'){
+            add_student(students)
+        }
+            
+        else if (choice == '2'){
+            display_all_students(students)
+        }
+           
+        else if (choice == '3'){
+            calculate_student_average(students)
+        }
+            
+        else if (choice == '4'){
+            console.log("\nExiting program. Goodbye!")
+            break
+        }
+           
+        else{
+            console.log("Invalid menu choice! Please enter a number between 1 and 4.")
+        }
+            
+    }
+}
+
+main()

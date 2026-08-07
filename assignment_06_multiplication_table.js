@@ -59,4 +59,59 @@
 // YOUR CODE BELOW — remove the // symbols from the scaffold and fill it in
 // =============================================================================
 
+const readlineSync = require('readline-sync');
 
+function print_single_table(number){
+    if (isNaN(number) || number <= 0){
+        console.log("Error: Please enter a positive integer.")
+        return
+    }
+       
+
+    console.log(`Multiplication Table for ${number}:`)
+    for (let i = 1; i <= 12; i++){
+        const formattedNumber = number.toString().padStart(2, ' ')
+        const formattedI = i.toString().padStart(2, ' ')
+        const product = (number * i).toString().padStart(3, ' ')
+        console.log(`${formattedNumber}  x ${formattedI}  = ${product}`)
+    }
+}
+
+
+function print_tables_up_to(n){
+    if (isNaN(n) || n <= 0){
+        console.log("Error: Please enter a positive integer.")
+        return
+    }
+        
+
+    for (let num = 1; num <= n; num++){
+        console.log(`Multiplication Table for ${num}:`)
+        for (let i = 1; i <= 12; i++){
+            const formattedNum = num.toString().padStart(2, ' ')
+            const formattedI = i.toString().padStart(2, ' ')
+            const product = (num * i).toString().padStart(3, ' ')
+            console.log(`${formattedNum}  x ${formattedI}  = ${product}`)
+        }
+        if (num < n){
+            console.log(`-`.repeat(27))
+        }
+    }     
+}
+
+function main(){
+     
+    console.log("      MULTIPLICATION TABLES PROGRAM       ")
+
+    const input1 = readlineSync.question("Enter a number: ");
+    const user_num = parseInt(input1, 10);
+    print_single_table(user_num);
+      
+    console.log("\n" + "=".repeat(40))
+    
+    const input2 = readlineSync.question("Enter a number N: ");
+    const limit_num = parseInt(input2, 10);
+    print_tables_up_to(limit_num);
+}
+    
+main();
