@@ -110,5 +110,4 @@ function main() {
   console.log(`Minimum: ${min}`);
 }
 
-// Run the main program
 main();

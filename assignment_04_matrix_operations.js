@@ -167,7 +167,6 @@ function main() {
     console.log('Sum of Matrix A and B:');
     printMatrix(sumMatrix);
 
-    // Part C: Multiply Two Matrices
     const rowsC = readlineSync.questionInt('Enter number of rows for matrix C (same as A): ');
     const colsC = readlineSync.questionInt('Enter number of columns for matrix C: ');
     if (rowsC !== rowsA) {
