@@ -70,3 +70,35 @@
 
 const readlineSync = require('readline-sync');
 
+function sumMatrices(mat1, mat2) {
+  const result = [];
+  for (let r = 0; r < mat1.length; r++) {
+    const row = [];
+    for (let c = 0; c < mat1[r].length; c++) {
+      row.push(mat1[r][c] + mat2[r][c]);
+    }
+    result.push(row);
+  }
+  return result;
+}
+
+function transpose(matrix) {
+  const cols = matrix[0].length;
+  const rows = matrix.length;
+  const grid = [];
+  
+  for (let c = 0; c < cols; c++) {
+    const newRow = [];
+    for (let r = 0; r < rows; r++) {
+      newRow.push(matrix[r][c]);
+    }
+    grid.push(newRow);
+  }
+  return grid;
+}
+
+const m1 = [[1, 3], [5, 7]];
+const m2 = [[2, 4], [6, 8]];
+
+console.log("Sum:", sumMatrices(m1, m2));
+console.log("Transposed m1:", transpose(m1));

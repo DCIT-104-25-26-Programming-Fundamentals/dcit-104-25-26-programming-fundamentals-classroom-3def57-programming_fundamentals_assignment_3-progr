@@ -60,3 +60,16 @@
 // =============================================================================
 
 
+function makeTable(dim = 10) {
+  const grid = [];
+  for (let row = 1; row <= dim; row++) {
+    const current = {};
+    for (let col = 1; col <= dim; col++) {
+      current[`col_${col}`] = row * col;
+    }
+    grid.push(current);
+  }
+  return grid;
+}
+
+console.table(makeTable(5));

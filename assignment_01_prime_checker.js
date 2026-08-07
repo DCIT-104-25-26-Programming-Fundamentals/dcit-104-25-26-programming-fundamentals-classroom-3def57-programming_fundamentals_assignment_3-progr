@@ -42,4 +42,22 @@
 // YOUR CODE BELOW — remove the // symbols from the scaffold and fill it in
 // =============================================================================
 
+const checkPrime = (num) => {
+  if (num < 2) return false;
+  for (let i = 2; i <= Math.sqrt(num); i++) {
+    if (num % i === 0) return false;
+  }
+  return true;
+};
 
+const findPrimesInRange = (max) => {
+  const result = [];
+  for (let n = 2; n <= max; n++) {
+    if (checkPrime(n)) result.push(n);
+  }
+  return result;
+};
+
+console.log("Is 17 prime?:", checkPrime(17));
+console.log("Is 20 prime?:", checkPrime(20));
+console.log("Primes up to 30:", findPrimesInRange(30));

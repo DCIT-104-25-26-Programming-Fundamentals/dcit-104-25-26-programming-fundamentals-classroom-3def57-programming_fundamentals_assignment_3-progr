@@ -55,3 +55,23 @@
 // =============================================================================
 
 
+function buildFibonacciSeries(count) {
+  if (count <= 0) return [];
+  if (count === 1) return [0];
+  
+  const series = [0, 1];
+  while (series.length < count) {
+    const nextVal = series[series.length - 1] + series[series.length - 2];
+    series.push(nextVal);
+  }
+  return series;
+}
+
+function findFibTerm(position) {
+  if (position <= 0) return 0;
+  if (position === 1) return 1;
+  return findFibTerm(position - 1) + findFibTerm(position - 2);
+}
+
+console.log("First 8 Fib numbers:", buildFibonacciSeries(8));
+console.log("7th Fib number:", findFibTerm(7));

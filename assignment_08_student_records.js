@@ -85,3 +85,33 @@
 // =============================================================================
 
 
+class SchoolRegistry {
+  constructor() {
+    this.records = {};
+  }
+
+  registerStudent(studentId, fullName, gpaScore) {
+    this.records[studentId] = {
+      id: studentId,
+      name: fullName,
+      gpa: gpaScore
+    };
+  }
+
+  modifyGpa(studentId, updatedGpa) {
+    if (this.records[studentId]) {
+      this.records[studentId].gpa = updatedGpa;
+    }
+  }
+
+  fetchTopStudents(threshold = 3.5) {
+    return Object.values(this.records).filter(student => student.gpa >= threshold);
+  }
+}
+
+const system = new SchoolRegistry();
+system.registerStudent("ST01", "Emma Watson", 3.9);
+system.registerStudent("ST02", "James Bond", 3.1);
+system.modifyGpa("ST02", 3.7);
+
+console.log("High Achievers:", system.fetchTopStudents(3.5));

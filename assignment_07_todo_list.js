@@ -82,3 +82,35 @@
 // =============================================================================
 
 
+function createTaskManager() {
+  let items = [];
+  let currentId = 101;
+
+  return {
+    addItem(title) {
+      const newItem = { id: currentId++, title: title, done: false };
+      items.push(newItem);
+      return newItem;
+    },
+    toggleComplete(id) {
+      const match = items.find(item => item.id === id);
+      if (match) match.done = true;
+    },
+    deleteItem(id) {
+      items = items.filter(item => item.id !== id);
+    },
+    getTasks(showOnlyPending = false) {
+      if (showOnlyPending) {
+        return items.filter(item => !item.done);
+      }
+      return items;
+    }
+  };
+}
+
+const myTodoList = createTaskManager();
+myTodoList.addItem("Submit JavaScript assignment");
+myTodoList.addItem("Review code changes");
+myTodoList.toggleComplete(101);
+
+console.log("Pending Tasks:", myTodoList.getTasks(true));
