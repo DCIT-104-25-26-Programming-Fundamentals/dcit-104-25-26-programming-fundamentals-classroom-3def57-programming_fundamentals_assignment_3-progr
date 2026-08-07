@@ -75,3 +75,23 @@
 // =============================================================================
 
 
+const compute = (num1, operator, num2) => {
+  switch (operator) {
+    case "+":
+      return num1 + num2;
+    case "-":
+      return num1 - num2;
+    case "*":
+      return num1 * num2;
+    case "/":
+      return num2 !== 0 ? num1 / num2 : "Error: Cannot divide by zero";
+    case "^":
+      return Math.pow(num1, num2);
+    default:
+      return "Invalid operator";
+  }
+};
+
+console.log("15 + 5 =", compute(15, "+", 5));
+console.log("20 / 4 =", compute(20, "/", 4));
+console.log("10 / 0 =", compute(10, "/", 0));

@@ -50,3 +50,36 @@
 // =============================================================================
 
 
+function calculateGrade(score) {
+  if (score >= 90) return "A";
+  if (score >= 80) return "B";
+  if (score >= 70) return "C";
+  if (score >= 60) return "D";
+  return "F";
+}
+
+function evaluateClass(studentList) {
+  const records = [];
+  for (const student of studentList) {
+    let sum = 0;
+    for (let i = 0; i < student.scores.length; i++) {
+      sum += student.scores[i];
+    }
+    const avg = sum / student.scores.length;
+    records.push({
+      studentName: student.name,
+      finalAverage: Number(avg.toFixed(1)),
+      letterGrade: calculateGrade(avg),
+      passed: avg >= 60
+    });
+  }
+  return records;
+}
+
+const sampleClass = [
+  { name: "John", scores: [88, 79, 93] },
+  { name: "Sarah", scores: [52, 60, 58] },
+  { name: "Mike", scores: [95, 92, 98] }
+];
+
+console.log(evaluateClass(sampleClass));

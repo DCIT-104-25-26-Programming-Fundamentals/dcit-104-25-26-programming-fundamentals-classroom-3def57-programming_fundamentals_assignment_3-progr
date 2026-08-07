@@ -44,3 +44,38 @@
 // =============================================================================
 
 
+function getStats(numbers) {
+  if (!numbers.length) return {};
+
+  const sortedNums = numbers.slice().sort((a, b) => a - b);
+  let total = 0;
+  
+  for (let val of sortedNums) {
+    total += val;
+  }
+  
+  const meanVal = total / sortedNums.length;
+  const len = sortedNums.length;
+  const medianVal = len % 2 === 0 
+    ? (sortedNums[len / 2 - 1] + sortedNums[len / 2]) / 2 
+    : sortedNums[Math.floor(len / 2)];
+
+  let sqDiffSum = 0;
+  for (let val of sortedNums) {
+    sqDiffSum += Math.pow(val - meanVal, 2);
+  }
+  const stdDeviation = Math.sqrt(sqDiffSum / len);
+
+  return {
+    totalElements: len,
+    minimum: sortedNums[0],
+    maximum: sortedNums[len - 1],
+    sum: total,
+    average: Math.round(meanVal * 100) / 100,
+    median: medianVal,
+    stdDev: Math.round(stdDeviation * 100) / 100
+  };
+}
+
+const dataSet = [14, 8, 22, 5, 19, 31, 14, 27];
+console.log(getStats(dataSet));
