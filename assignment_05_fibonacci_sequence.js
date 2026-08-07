@@ -54,4 +54,58 @@
 // YOUR CODE BELOW — remove the // symbols from the scaffold and fill it in
 // =============================================================================
 
+const readlineSync = require('readline-sync');
 
+function printFibonacciSequence(n) {
+    if (n <= 0) {
+        console.log('Error: N must be a positive integer.');
+        return;
+    }
+
+    let a = 0, b = 1;
+    let sequence = [a];
+
+    if (n > 1) {
+        sequence.push(b);
+    }
+
+    for (let i = 2; i < n; i++) {
+        let c = a + b;
+        sequence.push(c);
+        a = b;
+        b = c;
+    }
+
+    console.log(`Fibonacci sequence: ${sequence.join(' ')}`);
+}
+
+// Function to check if a number is a Fibonacci number
+function isFibonacciNumber(num) {
+    if (num < 0) {
+        return false;
+    }
+    if (num === 0) {
+        return true;
+    }
+    let a = 0, b = 1;
+    while (b < num) {
+        let c = a + b;
+        a = b;
+        b = c;
+    }
+    return b === num;
+}
+// Main function to run the program
+function main() {
+    // Part A: Print the first N terms of the Fibonacci sequence
+    const n = readlineSync.questionInt('How many terms? ');
+    printFibonacciSequence(n);
+    // Part B: Check if a number belongs to the Fibonacci sequence  
+    const numberToCheck = readlineSync.questionInt('Enter a number to check: ');
+    if (isFibonacciNumber(numberToCheck)) {
+        console.log(`${numberToCheck} is a Fibonacci number.`);
+    } else {
+        console.log(`${numberToCheck} is NOT a Fibonacci number.`);
+    }
+}
+main();
