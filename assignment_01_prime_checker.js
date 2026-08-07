@@ -34,12 +34,33 @@
 // - You MUST implement the logic inside a function (see scaffold below).
 // - Numbers less than 2 are NOT prime — handle this inside the function.
 // - The main() function must call isPrime() and print the result.
-// - Use readlineSync.questionInt() to read integer input from the user.
-//
+// - Use readlineSync.questionInt() to read integer input from the const readlineSync = require("readline-sync");
 
-//
-// =============================================================================
-// YOUR CODE BELOW — remove the // symbols from the scaffold and fill it in
+function isPrime(number) {
+    if (number < 2) {
+        return false;
+    }
+
+    for (let i = 2; i <= Math.sqrt(number); i++) {
+        if (number % i === 0) {
+            return false;
+        }
+    }
+
+    return true;
+}
+
+function main() {
+    const number = readlineSync.questionInt("Enter a number: ");
+
+    if (isPrime(number)) {
+        console.log(`${number} is a prime number.`);
+    } else {
+        console.log(`${number} is NOT a prime number.`);
+    }
+}
+
+main();
 // =============================================================================
 
 
