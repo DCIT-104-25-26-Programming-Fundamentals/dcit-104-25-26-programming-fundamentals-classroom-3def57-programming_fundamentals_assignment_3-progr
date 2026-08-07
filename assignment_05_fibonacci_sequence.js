@@ -54,4 +54,82 @@
 // YOUR CODE BELOW — remove the // symbols from the scaffold and fill it in
 // =============================================================================
 
+readlineSync = require('readline-sync');
 
+function print_fibonacci(n){
+    if (n <= 0){
+        console.log("Error: Please enter a positive integer greater than 0.");
+        return;
+    }
+        
+
+    let sequence = [];
+    let [a, b] = [0, 1];
+
+    for (let i = 0; i < n; i++){
+        sequence.push(a);
+        [a, b] = [b, a + b];
+    }
+    console.log("Fibonacci sequence:", sequence.join(" "));
+}
+
+
+function is_fibonacci(num){
+    if (num < 0){
+        console.log(`${num} is NOT a Fibonacci number.`);
+        return;
+    }
+
+    if (num === 0){
+        console.log("0 is a Fibonacci number.");
+        return;
+    }
+        
+
+    let [a, b] = [0, 1];
+
+    while (b < num){
+        [a, b] = [b, a + b];
+    }
+
+    if (b === num || a === num){
+        console.log(`${num} is a Fibonacci number.`);
+    }
+    else{
+        console.log(`${num} is NOT a Fibonacci number.`);
+    }
+}
+
+
+function program_Fabionacci(){
+    console.log("           FIBONACCI PROGRAM              ");
+
+
+    console.log("\n Print First N Terms ");
+    const input1 = readlineSync.question("How many terms? ");
+    const n_terms = parseInt(input1, 10);
+
+    if (isNaN(n_terms)) {
+        console.log("Error: Invalid input. Please enter an integer.");
+    } else {
+        print_fibonacci(n_terms);
+    }
+    
+    console.log("\n" + " - ".repeat(40));
+    console.log(" Check Sequence Membership ");
+    
+    const input2 = readlineSync.question("Enter a number to check: ");
+    const check_num = parseInt(input2, 10);
+
+    if (isNaN(check_num)) {
+        console.log("Error: Invalid input. Please enter an integer.");
+    } else {
+        is_fibonacci(check_num);
+    }
+}
+
+function main() {
+    program_Fabionacci();
+}
+
+main();

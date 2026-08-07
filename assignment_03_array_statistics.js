@@ -43,4 +43,59 @@
 // YOUR CODE BELOW — remove the // symbols from the scaffold and fill it in
 // =============================================================================
 
+const readlineSync = require('readline-sync');
 
+function main() {
+    function total_sum(numbers){
+    total = 0
+    for (let i = 0; i < numbers.length; i++){
+        total += numbers[i]
+    }
+    return total
+}
+    
+
+function average_of_sum(numbers){
+    average = total_sum(numbers) / numbers.length
+    return average
+}
+function largest_value(numbers){
+    max_value = numbers[0]
+    for (let i = 0; i < numbers.length; i++){
+        if (numbers[i] > max_value){
+            max_value = numbers[i]
+        }
+    }
+    return max_value
+}
+    
+
+function smallest_value(numbers){
+    min_value = numbers[0]
+    for (let i = 0; i < numbers.length; i++){
+        if (numbers[i] < min_value){
+            min_value = numbers[i]
+        }
+    }
+    return min_value
+}
+n = readlineSync.questionInt("How many numbers?: ")
+
+if (n <= 0){
+    console.log("Error: Please enter a positive integer.")
+}
+    
+else{
+    numbers = []
+    for (i = 0; i < n; i++){
+        num = readlineSync.question(`Enter number ${i + 1}: `)
+        numbers.push(num)
+    }
+    console.log("\nResults:")
+    console.log("Sum: ", total_sum(numbers))
+    console.log("Average: ", average_of_sum(numbers))
+    console.log("Maximum: ", largest_value(numbers))
+    console.log("Minimum: ", smallest_value(numbers))
+}
+}
+main();
