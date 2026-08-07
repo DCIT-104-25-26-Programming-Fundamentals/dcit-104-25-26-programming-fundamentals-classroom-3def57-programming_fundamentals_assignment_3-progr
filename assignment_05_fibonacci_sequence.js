@@ -55,3 +55,53 @@
 // =============================================================================
 
 
+const readlineSync = require('readline-sync');
+function printFibonacciSequence(n) {
+  if (n <= 0) {
+    console.log("Error: N must be a positive integer.");
+    return;
+  }
+
+  let fibSequence = [];
+  let a = 0, b = 1;
+
+  for (let i = 0; i < n; i++) {
+    fibSequence.push(a);
+    let nextTerm = a + b;
+    a = b;
+    b = nextTerm;
+  }
+
+  console.log("Fibonacci sequence:", fibSequence.join(' '));
+}
+
+function isFibonacciNumber(num) {
+  if (num < 0) {
+    console.log(num + " is NOT a Fibonacci number.");
+    return;
+  }
+
+  let a = 0, b = 1;
+
+  while (a < num) {
+    let nextTerm = a + b;
+    a = b;
+    b = nextTerm;
+  }
+
+  if (a === num) {
+    console.log(num + " is a Fibonacci number.");
+  } else {
+    console.log(num + " is NOT a Fibonacci number.");
+  }
+}
+
+function main() {
+  const n = parseInt(readlineSync.question('How many terms? '), 10);
+  printFibonacciSequence(n);
+
+  const numToCheck = parseInt(readlineSync.question('Enter a number to check: '), 10);
+  isFibonacciNumber(numToCheck);
+}
+
+main();

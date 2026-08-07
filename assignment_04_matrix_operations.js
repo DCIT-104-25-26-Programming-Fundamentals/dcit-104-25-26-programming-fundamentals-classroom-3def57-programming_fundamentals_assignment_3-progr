@@ -69,4 +69,117 @@
 // =============================================================================
 
 const readlineSync = require('readline-sync');
+function readMatrix(rows, cols) {
+    const matrix = [];
+    for (let i = 0; i < rows; i++) {
+        const row = readlineSync.question(`Enter row ${i + 1}: `).split(' ').map(Number);
+        if (row.length !== cols) {
+            console.error('Invalid number of columns.');
+            process.exit(1);
+        }
+        matrix.push(row);
+    }
+    return matrix;
+}
 
+function printMatrix(matrix) {
+    for (const row of matrix) {
+        console.log(row.join(' '));
+    }
+}
+
+function transposeMatrix(matrix) {
+    const rows = matrix.length;
+    const cols = matrix[0].length;
+    const transposed = [];
+    for (let j = 0; j < cols; j++) {
+        const newRow = [];
+        for (let i = 0; i < rows; i++) {
+            newRow.push(matrix[i][j]);
+        }
+        transposed.push(newRow);
+    }
+    return transposed;
+}
+
+function addMatrices(matrixA, matrixB) {
+    const rows = matrixA.length;
+    const cols = matrixA[0].length;
+    const sumMatrix = [];
+    for (let i = 0; i < rows; i++) {
+        const newRow = [];
+        for (let j = 0; j < cols; j++) {
+            newRow.push(matrixA[i][j] + matrixB[i][j]);
+        }
+        sumMatrix.push(newRow);
+    }
+    return sumMatrix;
+}
+
+function multiplyMatrices(matrixA, matrixB) {
+    const rowsA = matrixA.length;
+    const colsA = matrixA[0].length;
+    const rowsB = matrixB.length;
+    const colsB = matrixB[0].length;
+
+    if (colsA !== rowsB) {
+        console.error('Number of columns in A must equal number of rows in B.');
+        process.exit(1);
+    }
+
+    const productMatrix = [];
+    for (let i = 0; i < rowsA; i++) {
+        const newRow = [];
+        for (let j = 0; j < colsB; j++) {
+            let sum = 0;
+            for (let k = 0; k < colsA; k++) {
+                sum += matrixA[i][k] * matrixB[k][j];
+            }
+            newRow.push(sum);
+        }
+        productMatrix.push(newRow);
+    }
+    return productMatrix;
+}
+
+function main() {
+    // Part A: Transpose a Matrix
+    const rowsA = readlineSync.questionInt('Enter number of rows for matrix A: ');
+    const colsA = readlineSync.questionInt('Enter number of columns for matrix A: ');
+    const matrixA = readMatrix(rowsA, colsA);
+    console.log('Original Matrix A:');
+    printMatrix(matrixA);
+    const transposedA = transposeMatrix(matrixA);
+    console.log('Transposed Matrix A:');
+    printMatrix(transposedA);
+
+    // Part B: Add Two Matrices
+    const rowsB = readlineSync.questionInt('Enter number of rows for matrix B (same as A): ');
+    const colsB = readlineSync.questionInt('Enter number of columns for matrix B (same as A): ');
+    if (rowsB !== rowsA || colsB !== colsA) {
+        console.error('Matrix B must have the same dimensions as Matrix A.');
+        process.exit(1);
+    }
+    const matrixB = readMatrix(rowsB, colsB);
+    console.log('Matrix B:');
+    printMatrix(matrixB);
+    const sumMatrix = addMatrices(matrixA, matrixB);
+    console.log('Sum of Matrix A and B:');
+    printMatrix(sumMatrix);
+
+    // Part C: Multiply Two Matrices
+    const rowsC = readlineSync.questionInt('Enter number of rows for matrix C (same as A): ');
+    const colsC = readlineSync.questionInt('Enter number of columns for matrix C: ');
+    if (rowsC !== rowsA) {
+        console.error('Matrix C must have the same number of rows as Matrix A.');
+        process.exit(1);
+    }
+    const matrixC = readMatrix(rowsC, colsC);
+    console.log('Matrix C:');
+    printMatrix(matrixC);
+    const productMatrix = multiplyMatrices(matrixA, matrixC);
+    console.log('Product of Matrix A and C:');
+    printMatrix(productMatrix);
+}
+
+main();
