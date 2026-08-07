@@ -70,3 +70,97 @@
 
 const readlineSync = require('readline-sync');
 
+//Help function to read a matrix from user input
+function readMatrix(rows, cols) {
+    let matrix = [];
+
+    for (let i = 0; i < rows; i++) {
+        const row = readlineSync.question(`Enter row ${i + 1}: `).split(' ').map(Number);
+        if (row.length !== cols) {
+            console.log(`Error: Expected ${cols} columns, but got ${row.length}.`);
+            return null;
+        }
+        matrix.push(row);
+    }
+    return matrix;
+}
+
+//Help function to display a matrix
+function displayMatrix(matrix) {
+    for (let i = 0; i < matrix.length; i++) {
+        console.log(matrix[i].join(' '));
+    }
+}
+
+//part A: Transpose a matrix
+function transposeMatrix(matrix) {
+    const rows = matrix.length;
+    const cols = matrix[0].length;
+    let transposed = [];
+
+    for (let i = 0; i < cols; i++) {
+        transposed[i] = [];
+        for (let j = 0; j < rows; j++) {
+            transposed[i][j] = matrix[j][i];
+        }
+    }
+    return transposed;
+}
+//part B: Add two matrices
+function addMatrices(matrixA, matrixB) {
+    const rows = matrixA.length;
+    const cols = matrixA[0].length;
+    let sumMatrix = [];
+
+    for (let i = 0; i < rows; i++) {
+        sumMatrix[i] = [];
+        for (let j = 0; j < cols; j++) {
+            sumMatrix[i][j] = matrixA[i][j] + matrixB[i][j];
+        }
+    }
+    return sumMatrix;
+}
+
+//part C: Multiply two matrices
+function multiplyMatrices(matrixA, matrixB) {
+    const rowsA = matrixA.length;
+    const colsA = matrixA[0].length;
+    const rowsB = matrixB.length;
+    const colsB = matrixB[0].length;
+    const productMatrix = [];
+
+    if (colsA !== rowsB) {
+        console.log('Error: Number of columns in A must equal number of rows in B.');
+        return null;
+    }
+    for (let i = 0; i < rowsA; i++) {
+        productMatrix[i] = [];
+        for (let j = 0; j < colsB; j++) {
+            productMatrix[i][j] = 0;
+            for (let k = 0; k < colsA; k++) {
+                productMatrix[i][j] += matrixA[i][k] * matrixB[k][j];
+            }
+        }
+    }
+    return productMatrix;
+}
+
+// Main function to run the program
+function main() {
+    // Part A: Transpose a Matrix
+    console.log('--- Part A: Transpose a Matrix ---');
+    const rowsA = readlineSync.questionInt('Enter number of rows for matrix A: ');
+    const colsA = readlineSync.questionInt('Enter number of columns for matrix A: ');
+    const matrixA = readMatrix(rowsA, colsA);
+    if (!matrixA) {
+        console.log('Error reading matrix A.');
+        return;
+    }
+    console.log('Matrix A:');
+    displayMatrix(matrixA);
+    const transposedA = transposeMatrix(matrixA);
+    console.log('Transposed Matrix A:');
+    displayMatrix(transposedA);
+}
+
+main();

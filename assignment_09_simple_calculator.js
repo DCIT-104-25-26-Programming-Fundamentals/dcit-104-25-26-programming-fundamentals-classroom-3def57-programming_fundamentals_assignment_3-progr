@@ -74,4 +74,93 @@
 // YOUR CODE BELOW — remove the // symbols from the scaffold and fill it in
 // =============================================================================
 
+const readlineSync = require('readline-sync');
 
+//operation functions
+function add(a, b) {
+    return a + b;
+}
+function subtract(a, b) {
+    return a - b;
+}
+function multiply(a, b) {
+    return a * b;
+}
+function divide(a, b) {
+    if (b === 0) {
+        console.log('Error: Cannot divide by zero.');
+        return null;
+    }
+    return a / b;
+}
+function modulus(a, b) {
+    return a % b;
+}
+function exponentiate(a, b) {
+    return a ** b;
+}
+
+//helper to display the menu
+function displayMenu() {
+    console.log('============================');
+    console.log('        SIMPLE CALCULATOR');
+    console.log('============================');
+    console.log('1. Addition');
+    console.log('2. Subtraction');
+    console.log('3. Multiplication');
+    console.log('4. Division');
+    console.log('5. Modulus');
+    console.log('6. Exponentiation');
+    console.log('7. Quit');
+}
+
+// helper to get two numbers from the user
+function getTwoNumbers() {
+    const num1 = readlineSync.questionFloat('Enter first number : ');
+    const num2 = readlineSync.questionFloat('Enter second number: ');
+    return [num1, num2];
+}
+
+//Main loop
+function main() {
+    while (true) {
+        displayMenu();
+        const choice = readlineSync.questionInt('Select an operation (1-7): ');
+        switch (choice) {
+            case 1:
+                const [num1, num2] = getTwoNumbers();
+                console.log(`Result: ${num1} + ${num2} = ${add(num1, num2).toFixed(2)}`);
+                break;
+            case 2:
+                const [num3, num4] = getTwoNumbers();
+                console.log(`Result: ${num3} - ${num4} = ${subtract(num3, num4).toFixed(2)}`);
+                break;
+            case 3:
+                const [num5, num6] = getTwoNumbers();
+                console.log(`Result: ${num5} * ${num6} = ${multiply(num5, num6).toFixed(2)}`);
+                break;
+            case 4:
+                const [num7, num8] = getTwoNumbers();
+                const result = divide(num7, num8);
+                if (result !== null) {
+                    console.log(`Result: ${num7} / ${num8} = ${result.toFixed(2)}`);
+                }
+                break;
+            case 5:
+                const [num9, num10] = getTwoNumbers();
+                console.log(`Result: ${num9} % ${num10} = ${modulus(num9, num10)}`);
+                break;
+            case 6:
+                const [num11, num12] = getTwoNumbers();
+                console.log(`Result: ${num11} ** ${num12} = ${exponentiate(num11, num12).toFixed(2)}`);
+                break;
+            case 7:
+                console.log('Goodbye!');
+                return;
+            default:
+                console.log('Invalid choice. Please enter a number between 1 and 7.');
+        }
+    }
+}
+
+main();

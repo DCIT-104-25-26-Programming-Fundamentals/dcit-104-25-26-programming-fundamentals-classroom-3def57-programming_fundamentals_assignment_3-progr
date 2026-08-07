@@ -84,4 +84,82 @@
 // YOUR CODE BELOW — remove the // symbols from the scaffold and fill it in
 // =============================================================================
 
+const readlineSync = require('readline-sync');
 
+//Array to store student records
+let students = [];
+
+// Function to add a student
+function addStudent() {
+    const name = readlineSync.question('Student name: ');
+    const id = readlineSync.questionInt('Student ID: ');
+    const numScores = readlineSync.questionInt('How many scores? ');
+    const scores = [];
+
+    for (let i = 1; i <= numScores; i++) {
+        const score = readlineSync.questionInt(`Enter score ${i}: `);
+        scores.push(score);
+    }
+
+    const student = { name, id, scores };
+    students.push(student);
+    console.log(`Student "${name}" added successfully.`);
+}
+
+// Function to display all students
+function displayAllStudents() {
+    if (students.length === 0) {
+        console.log('No students have been added yet.');
+        return;
+    }
+    console.log('All Students:');
+    students.forEach(student => {
+        const average = student.scores.reduce((sum, score) => sum + score, 0) / student.scores.length;
+        console.log(`Name: ${student.name}, ID: ${student.id}, Scores: ${student.scores.join(', ')}, Average: ${average.toFixed(2)}`);
+    });
+}
+
+// Function to calculate average score for a specific student
+function calculateAverageScore() {
+    const id = readlineSync.questionInt('Enter student ID: ');
+    const student = students.find(s => s.id === id);
+    if (student) {
+        const average = student.scores.reduce((sum, score) => sum + score, 0) / student.scores.length;
+        console.log(`${student.name}'s average score: ${average.toFixed(2)}`);
+    } else {
+        console.log('Student not found.');
+    }
+}
+
+// Main function to run the program
+function main() {
+    while (true) {
+        console.log('\n================================');
+        console.log('     STUDENT RECORD SYSTEM MENU');
+        console.log('================================');
+        console.log('1. Add student');
+        console.log('2. Display all students');
+        console.log('3. Calculate average score');
+        console.log('4. Quit');
+        const choice = readlineSync.questionInt('Enter your choice (1-4): ');
+
+        switch (choice) {
+            case 1:
+                addStudent();
+                break;
+            case 2:
+                displayAllStudents();
+                break;
+            case 3:
+                calculateAverageScore();
+                break;
+            case 4:
+                console.log('Goodbye!');
+                return;
+            default:
+                console.log('Invalid choice. Please enter a number between 1 and 4.');
+        }
+    }
+}
+
+main();
