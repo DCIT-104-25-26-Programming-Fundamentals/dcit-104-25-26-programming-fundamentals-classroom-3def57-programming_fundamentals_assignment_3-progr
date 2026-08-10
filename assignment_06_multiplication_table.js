@@ -59,4 +59,51 @@
 // YOUR CODE BELOW — remove the // symbols from the scaffold and fill it in
 // =============================================================================
 
+const readline = require('readline-sync');
+
+function printTable(num) {
+  console.log(`\nMultiplication Table for ${num}:`);
+  for (let i = 1; i <= 12; i++) {
+    console.log(`${num}  x  ${i}  =  ${num * i}`);
+  }
+}
+
+function partA() {
+  const input = readline.question('Enter a number: ');
+  const num = parseInt(input, 10);
+
+  if (isNaN(num) || num <= 0) {
+    console.log('Error: Please enter a positive integer.');
+    return;
+  }
+
+  printTable(num);
+}
+
+function partB() {
+  const input = readline.question('Enter a number N: ');
+  const n = parseInt(input, 10);
+
+  if (isNaN(n) || n <= 0) {
+    console.log('Error: Please enter a positive integer.');
+    return;
+  }
+
+  for (let i = 1; i <= n; i++) {
+    printTable(i);
+    if (i < n) {
+      console.log('---------------------------');
+    }
+  }
+}
+
+function main() {
+  console.log('--- PART A: Single Table ---');
+  partA();
+
+  console.log('\n--- PART B: Tables from 1 to N ---');
+  partB();
+}
+
+main();
 
