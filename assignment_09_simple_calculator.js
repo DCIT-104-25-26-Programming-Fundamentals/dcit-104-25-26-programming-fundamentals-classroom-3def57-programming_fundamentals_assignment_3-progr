@@ -73,5 +73,123 @@
 // =============================================================================
 // YOUR CODE BELOW — remove the // symbols from the scaffold and fill it in
 // =============================================================================
+const readline = require('readline-sync');
 
+function add(a, b) {
+  return a + b;
+}
+
+function subtract(a, b) {
+  return a - b;
+}
+
+function multiply(a, b) {
+  return a * b;
+}
+
+function divide(a, b) {
+  if (b === 0) {
+    return null;
+  }
+  return a / b;
+}
+
+function modulus(a, b) {
+  if (b === 0) {
+    return null;
+  }
+  return a % b;
+}
+
+function exponentiate(a, b) {
+  return a ** b;
+}
+
+function getInputs() {
+  const num1Input = readline.question('Enter first number : ');
+  const num2Input = readline.question('Enter second number: ');
+  const num1 = parseFloat(num1Input);
+  const num2 = parseFloat(num2Input);
+  return { num1, num2 };
+}
+
+function main() {
+  let running = true;
+
+  while (running) {
+    console.log('\n============================');
+    console.log('       SIMPLE CALCULATOR');
+    console.log('============================');
+    console.log('1. Addition');
+    console.log('2. Subtraction');
+    console.log('3. Multiplication');
+    console.log('4. Division');
+    console.log('5. Modulus');
+    console.log('6. Exponentiation');
+    console.log('7. Quit');
+
+    const choice = readline.question('Select an operation (1-7): ').trim();
+
+    if (choice === '7') {
+      console.log('Goodbye!');
+      running = false;
+      continue;
+    }
+
+    if (!['1', '2', '3', '4', '5', '6'].includes(choice)) {
+      console.log('Invalid choice. Please enter a number between 1 and 7.');
+      continue;
+    }
+
+    const { num1, num2 } = getInputs();
+
+    if (isNaN(num1) || isNaN(num2)) {
+      console.log('Error: Please enter valid numbers.');
+      continue;
+    }
+
+    switch (choice) {
+      case '1': {
+        const result = add(num1, num2);
+        console.log(`Result: ${num1} + ${num2} = ${result.toFixed(2)}`);
+        break;
+      }
+      case '2': {
+        const result = subtract(num1, num2);
+        console.log(`Result: ${num1} - ${num2} = ${result.toFixed(2)}`);
+        break;
+      }
+      case '3': {
+        const result = multiply(num1, num2);
+        console.log(`Result: ${num1} * ${num2} = ${result.toFixed(2)}`);
+        break;
+      }
+      case '4': {
+        const result = divide(num1, num2);
+        if (result === null) {
+          console.log('Error: Cannot divide by zero.');
+        } else {
+          console.log(`Result: ${num1} / ${num2} = ${result.toFixed(2)}`);
+        }
+        break;
+      }
+      case '5': {
+        const result = modulus(num1, num2);
+        if (result === null) {
+          console.log('Error: Cannot divide by zero.');
+        } else {
+          console.log(`Result: ${num1} % ${num2} = ${result.toFixed(2)}`);
+        }
+        break;
+      }
+      case '6': {
+        const result = exponentiate(num1, num2);
+        console.log(`Result: ${num1} ** ${num2} = ${result.toFixed(2)}`);
+        break;
+      }
+    }
+  }
+}
+
+main();
 
