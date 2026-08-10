@@ -70,3 +70,93 @@
 
 const readlineSync = require('readline-sync');
 
+function readMatrix(rows) {
+  const matrix = [];
+  for (let i = 0; i < rows; i++) {
+    const input = readlineSync.question(`Enter row ${i + 1}: `);
+    matrix.push(input.trim().split(/\s+/).map(Number));
+  }
+  return matrix;
+}
+
+function printMatrix(matrix) {
+  for (let i = 0; i < matrix.length; i++) {
+    console.log(matrix[i].join(' '));
+  }
+}
+
+function transposeMatrix(matrix) {
+  const rows = matrix.length;
+  const cols = matrix[0].length;
+  const transposed = [];
+  for (let i = 0; i < cols; i++) {
+    transposed[i] = [];
+    for (let j = 0; j < rows; j++) {
+      transposed[i][j] = matrix[j][i];
+    }
+  }
+  return transposed;
+}
+
+function addMatrices(matrixA, matrixB) {
+  const rows = matrixA.length;
+  const cols = matrixA[0].length;
+  const result = [];
+  for (let i = 0; i < rows; i++) {
+    result[i] = [];
+    for (let j = 0; j < cols; j++) {
+      result[i][j] = matrixA[i][j] + matrixB[i][j];
+    }
+  }
+  return result;
+}
+
+function multiplyMatrices(matrixA, matrixB) {
+  const rowsA = matrixA.length;
+  const colsA = matrixA[0].length;
+  const colsB = matrixB[0].length;
+  const result = [];
+  for (let i = 0; i < rowsA; i++) {
+    result[i] = [];
+    for (let j = 0; j < colsB; j++) {
+      let sum = 0;
+      for (let k = 0; k < colsA; k++) {
+        sum += matrixA[i][k] * matrixB[k][j];
+      }
+      result[i][j] = sum;
+    }
+  }
+  return result;
+}
+
+function main() {
+  console.log('--- PART A: Transpose Matrix ---');
+  const rowsA = parseInt(readlineSync.question('Enter number of rows: '), 10);
+  const colsA = parseInt(readlineSync.question('Enter number of columns: '), 10);
+  const matrixA = readMatrix(rowsA);
+  console.log('\nTransposed Matrix:');
+  printMatrix(transposeMatrix(matrixA));
+
+  console.log('\n--- PART B: Add Two Matrices ---');
+  const rowsB = parseInt(readlineSync.question('Enter number of rows: '), 10);
+  const colsB = parseInt(readlineSync.question('Enter number of columns: '), 10);
+  console.log('Matrix 1:');
+  const mat1 = readMatrix(rowsB);
+  console.log('Matrix 2:');
+  const mat2 = readMatrix(rowsB);
+  console.log('\nSum Matrix:');
+  printMatrix(addMatrices(mat1, mat2));
+
+  console.log('\n--- PART C: Multiply Two Matrices ---');
+  const m = parseInt(readlineSync.question('Enter number of rows for Matrix A (M): '), 10);
+  const n = parseInt(readlineSync.question('Enter number of columns for Matrix A / rows for Matrix B (N): '), 10);
+  const p = parseInt(readlineSync.question('Enter number of columns for Matrix B (P): '), 10);
+  console.log('Matrix A:');
+  const matA = readMatrix(m);
+  console.log('Matrix B:');
+  const matB = readMatrix(n);
+  console.log('\nProduct Matrix (A x B):');
+  printMatrix(multiplyMatrices(matA, matB));
+}
+
+main();
