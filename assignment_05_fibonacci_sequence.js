@@ -53,5 +53,56 @@
 // =============================================================================
 // YOUR CODE BELOW — remove the // symbols from the scaffold and fill it in
 // =============================================================================
+const readline = require('readline-sync');
 
+function printFibonacciTerms() {
+  const input = readline.question('How many terms? ');
+  const n = parseInt(input, 10);
+
+  if (isNaN(n) || n <= 0) {
+    console.log('Error: Please enter a positive integer.');
+    return;
+  }
+
+  const terms = [];
+  let a = 0;
+  let b = 1;
+
+  for (let i = 0; i < n; i++) {
+    terms.push(a);
+    const temp = a + b;
+    a = b;
+    b = temp;
+  }
+
+  console.log('Fibonacci sequence:', terms.join(' '));
+}
+
+function checkFibonacciNumber() {
+  const input = readline.question('Enter a number to check: ');
+  const num = parseInt(input, 10);
+
+  if (isNaN(num) || num < 0) {
+    console.log('Error: Please enter a valid non-negative integer.');
+    return;
+  }
+
+  let a = 0;
+  let b = 1;
+
+  while (a < num) {
+    const temp = a + b;
+    a = b;
+    b = temp;
+  }
+
+  if (a === num) {
+    console.log(`${num} is a Fibonacci number.`);
+  } else {
+    console.log(`${num} is NOT a Fibonacci number.`);
+  }
+}
+
+printFibonacciTerms();
+checkFibonacciNumber();
 
