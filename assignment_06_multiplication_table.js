@@ -60,3 +60,46 @@
 // =============================================================================
 
 
+/*
+Name: Isabella Naa Dedei Godson-Amamoo
+ID: 22488850
+ Department: Computer Science
+ Date : 26th June,2026
+ Assignment SIX
+*/
+const readlineSync = require('readline-sync');
+
+function printSingleTable(number) {
+  console.log(`Multiplication Table for ${number}:`);
+  for (let i = 1; i <= 12; i++) {
+    console.log(`${number}  x  ${i}  =  ${number * i}`);
+  }
+}
+
+function printTablesUpToN(n) {
+  if (n <= 0) {
+    console.log('Error: N must be a positive integer.');
+    return;
+  }
+
+  for (let number = 1; number <= n; number++) {
+    console.log(`Multiplication Table for ${number}:`);
+    for (let i = 1; i <= 12; i++) {
+      console.log(`${number}  x  ${i}  =  ${number * i}`);
+    }
+
+    if (number < n) {
+      console.log('---------------------------');
+    }
+  }
+}
+
+function main() {
+  const number = readlineSync.questionInt('Enter a number: ');
+  printSingleTable(number);
+
+  const n = readlineSync.questionInt('Enter N for tables from 1 to N: ');
+  printTablesUpToN(n);
+}
+
+main();
