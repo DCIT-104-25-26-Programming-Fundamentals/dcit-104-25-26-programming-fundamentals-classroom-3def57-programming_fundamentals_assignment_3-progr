@@ -74,4 +74,112 @@
 // YOUR CODE BELOW — remove the // symbols from the scaffold and fill it in
 // =============================================================================
 
+/*
+Name: Isabella Naa Dedei Godson-Amamoo
+ID: 22488850
+ Department: Computer Science
+ Date : 26th June,2026
+ Assignment NINE
+*/
+const readlineSync = require('readline-sync');
 
+function add(a, b) {
+  return a + b;
+}
+
+function subtract(a, b) {
+  return a - b;
+}
+
+function multiply(a, b) {
+  return a * b;
+}
+
+function divide(a, b) {
+  if (b === 0) {
+    console.log('Error: Cannot divide by zero.');
+    return null;
+  }
+  return a / b;
+}
+
+function modulus(a, b) {
+  if (b === 0) {
+    console.log('Error: Cannot perform modulus with zero.');
+    return null;
+  }
+  return a % b;
+}
+
+function exponentiate(a, b) {
+  return a ** b;
+}
+
+function showMenu() {
+  console.log('');
+  console.log('     SIMPLE CALCULATOR');
+  console.log('');
+  console.log('1. Addition');
+  console.log('2. Subtraction');
+  console.log('3. Multiplication');
+  console.log('4. Division');
+  console.log('5. Modulus');
+  console.log('6. Exponentiation');
+  console.log('7. Quit');
+}
+
+function main() {
+  while (true) {
+    showMenu();
+    const choice = readlineSync.questionInt('Select an operation (1-7): ');
+
+    if (choice === 7) {
+      console.log('Goodbye!');
+      break;
+    }
+
+    if (choice < 1 || choice > 7) {
+      console.log('Error: Invalid menu choice.');
+      continue;
+    }
+
+    const num1 = readlineSync.questionFloat('Enter first number : ');
+    const num2 = readlineSync.questionFloat('Enter second number: ');
+    let result;
+
+    switch (choice) {
+      case 1:
+        result = add(num1, num2);
+        console.log(`Result: ${num1} + ${num2} = ${result.toFixed(2)}`);
+        break;
+      case 2:
+        result = subtract(num1, num2);
+        console.log(`Result: ${num1} - ${num2} = ${result.toFixed(2)}`);
+        break;
+      case 3:
+        result = multiply(num1, num2);
+        console.log(`Result: ${num1} * ${num2} = ${result.toFixed(2)}`);
+        break;
+      case 4:
+        result = divide(num1, num2);
+        if (result !== null) {
+          console.log(`Result: ${num1} / ${num2} = ${result.toFixed(2)}`);
+        }
+        break;
+      case 5:
+        result = modulus(num1, num2);
+        if (result !== null) {
+          console.log(`Result: ${num1} % ${num2} = ${result.toFixed(2)}`);
+        }
+        break;
+      case 6:
+        result = exponentiate(num1, num2);
+        console.log(`Result: ${num1} ** ${num2} = ${result.toFixed(2)}`);
+        break;
+    }
+
+    console.log();
+  }
+}
+
+main();
