@@ -85,3 +85,88 @@
 // =============================================================================
 
 
+/*
+Name: Isabella Naa Dedei Godson-Amamoo
+ID: 22488850
+ Department: Computer Science
+ Date : 26th June,2026
+ Assignment EIGHT
+*/
+const readlineSync = require('readline-sync');
+
+let students = [];
+
+function calculateAverage(scores) {
+  let sum = 0;
+  for (let i = 0; i < scores.length; i++) {
+    sum += scores[i];
+  }
+  return sum / scores.length;
+}
+
+function addStudent() {
+  const name = readlineSync.question('Student name: ');
+  const id = readlineSync.questionInt('Student ID: ');
+  const count = readlineSync.questionInt('How many scores? ');
+
+  const scores = [];
+  for (let i = 0; i < count; i++) {
+    scores.push(readlineSync.questionInt(`Enter score ${i + 1}: `));
+  }
+
+  students.push({ name, id, scores });
+  console.log(`Student "${name}" added successfully.`);
+}
+
+function displayAllStudents() {
+  if (students.length === 0) {
+    console.log('No students have been added yet.');
+    return;
+  }
+
+  console.log('Name | ID | Scores | Average');
+  for (let i = 0; i < students.length; i++) {
+    const s = students[i];
+    console.log(`${s.name} | ${s.id} | ${s.scores.join(', ')} | ${calculateAverage(s.scores).toFixed(2)}`);
+  }
+}
+
+function calculateStudentAverage() {
+  const id = readlineSync.questionInt('Enter student ID: ');
+  for (let i = 0; i < students.length; i++) {
+    if (students[i].id === id) {
+      console.log(`${students[i].name}'s average score: ${calculateAverage(students[i].scores).toFixed(2)}`);
+      return;
+    }
+  }
+  console.log('Error: Student ID not found.');
+}
+
+function main() {
+  while (true) {
+    console.log('===============================');
+    console.log('   STUDENT RECORD SYSTEM MENU');
+    console.log('===============================');
+    console.log('1. Add student');
+    console.log('2. Display all students');
+    console.log('3. Calculate average score');
+    console.log('4. Quit');
+
+    const choice = readlineSync.questionInt('Enter your choice (1-4): ');
+
+    if (choice === 1) {
+      addStudent();
+    } else if (choice === 2) {
+      displayAllStudents();
+    } else if (choice === 3) {
+      calculateStudentAverage();
+    } else if (choice === 4) {
+      console.log('Goodbye!');
+      break;
+    } else {
+      console.log('Error: Invalid menu choice.');
+    }
+  }
+}
+
+main();
